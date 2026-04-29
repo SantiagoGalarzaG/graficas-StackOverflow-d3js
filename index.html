@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encuesta de Desarrolladores Stack Overflow 2025 — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<!-- ── SIDEBAR ─────────────────────────────────────────────────── -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-mark">SO</div>
+    <div>
+      <div class="sidebar-title">Encuesta de Desarrolladores</div>
+      <div class="sidebar-sub">Stack Overflow 2025</div>
+    </div>
+  </div>
+  <ul class="nav-list">
+    <li><a href="#chart1" class="nav-item active" data-idx="0"><span class="nav-num">01</span><span class="nav-label">IA vs Confianza</span></a></li>
+    <li><a href="#chart2" class="nav-item" data-idx="1"><span class="nav-num">02</span><span class="nav-label">Brecha de Lenguajes</span></a></li>
+    <li><a href="#chart3" class="nav-item" data-idx="2"><span class="nav-num">03</span><span class="nav-label">Salario por Lenguaje</span></a></li>
+    <li><a href="#chart4" class="nav-item" data-idx="3"><span class="nav-num">04</span><span class="nav-label">Experiencia &amp; IA</span></a></li>
+    <li><a href="#chart5" class="nav-item" data-idx="4"><span class="nav-num">05</span><span class="nav-label">Rol × Herramientas</span></a></li>
+    <li><a href="#chart6" class="nav-item" data-idx="5"><span class="nav-num">06</span><span class="nav-label">Salarios Globales</span></a></li>
+    <li><a href="#chart7" class="nav-item" data-idx="6"><span class="nav-num">07</span><span class="nav-label">Satisfacción &amp; Entorno</span></a></li>
+    <li><a href="#chart8" class="nav-item" data-idx="7"><span class="nav-num">08</span><span class="nav-label">Educación vs Salario</span></a></li>
+    <li><a href="#chart9" class="nav-item" data-idx="8"><span class="nav-num">09</span><span class="nav-label">Amadas vs Deseadas</span></a></li>
+    <li><a href="#chart10" class="nav-item" data-idx="9"><span class="nav-num">10</span><span class="nav-label">Perfiles de Dev</span></a></li>
+  </ul>
+  <div class="sidebar-footer">47.267 encuestados · 2025</div>
+</nav>
+
+<!-- ── MAIN CONTENT ────────────────────────────────────────────── -->
+<main id="content">
+
+  <!-- LOADING OVERLAY -->
+  <div id="loading-overlay">
+    <div class="loading-inner">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Cargando datos de la encuesta…</div>
+    </div>
+  </div>
+
+  <!-- shared tooltip -->
+  <div id="tooltip"></div>
+
+  <!-- ── SECCIÓN 1 ── -->
+  <section class="chart-section" id="chart1">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 01 · Adopción de IA</div>
+      <h2 class="section-title">¿Cuánto confían los desarrolladores en la IA según su experiencia?</h2>
+      <p class="section-sub">Se agruparon los <span style="color:var(--color-accent);font-weight:700">47.267 encuestados</span> en cuatro etapas de carrera (Junior, Medio, Senior, Experto) y se midió su nivel de confianza en los resultados generados por herramientas de IA.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Qué mide esta gráfica?</strong> La encuesta preguntó a cada desarrollador con qué frecuencia usa herramientas de IA (GitHub Copilot, ChatGPT, etc.) y si confía en la precisión del código o contenido que generan. Aquí se muestra <strong>cómo varía esa confianza según los años de experiencia</strong>. Cada barra representa el 100% de los desarrolladores en ese nivel, dividido por su opinión sobre la IA. Cambia entre <em>Confianza</em> y <em>Sentimiento</em> con los botones.<br><br>
+      <strong>¿Por qué importa?</strong> Saber si los desarrolladores más experimentados confían más o menos en la IA tiene implicaciones directas para las estrategias de adopción tecnológica en equipos.
+    </div>
+    <div class="chart-controls" id="chart1-controls">
+      <button class="ctrl-btn active" data-view="trust">Niveles de confianza</button>
+      <button class="ctrl-btn" data-view="sentiment">Sentimiento general</button>
+    </div>
+    <div class="chart-wrap" id="chart1-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave:</strong> Los desarrolladores con más experiencia (<em>Senior</em> y <em>Experto</em>) muestran mayor desconfianza en la IA que los juniors. Los Expertos (+20 años) tienen la mayor tasa de "Desconfío algo/completamente". Paradójicamente, quienes más conocen el oficio son los más escépticos con la IA — posiblemente porque detectan mejor sus errores.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n = 47.267 desarrolladores · recopilado en 2025 · stackoverflow.co/survey</p>
+  </section>
+
+  <!-- ── SECCIÓN 2 ── -->
+  <section class="chart-section" id="chart2">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 02 · Tendencias de Lenguajes</div>
+      <h2 class="section-title">Lenguajes que se usan hoy vs. los que se quieren usar mañana</h2>
+      <p class="section-sub">El gráfico mariposa enfrenta el <em>uso actual</em> (izquierda, azul) con el <em>deseo de usar</em> (derecha, naranja). La brecha entre ambos lados revela qué lenguajes están creciendo y cuáles están en decadencia.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Cómo leer este gráfico?</strong> Cada lenguaje tiene dos barras horizontales que se alejan del centro. La barra azul (izquierda) indica el porcentaje de encuestados que <strong>actualmente trabaja</strong> con ese lenguaje. La barra naranja (derecha) indica el porcentaje que <strong>desea usarlo el próximo año</strong>. Si la naranja es más larga que la azul, el lenguaje está en crecimiento. Si es más corta, está en declive.<br><br>
+      El número a la derecha de cada fila muestra la <strong>brecha</strong> (+/−): verde significa que hay más demanda futura que uso actual, rojo lo contrario.
+    </div>
+    <div class="chart-controls" id="chart2-controls">
+      <span class="ctrl-label">Mostrar top</span>
+      <input type="range" id="chart2-slider" class="ctrl-slider"
+             min="5" max="25" value="20" step="5">
+      <span class="ctrl-label"><strong id="chart2-n-label">20</strong> lenguajes</span>
+    </div>
+    <div class="chart-wrap" id="chart2-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave:</strong> <strong>Python</strong> y <strong>Rust</strong> lideran las brechas positivas — muchos quieren aprenderlos pero aún pocos los usan profesionalmente, lo que señala una fuerte demanda futura. <strong>PHP</strong> y <strong>Bash/Shell</strong> muestran brechas negativas: se usan ampliamente pero los desarrolladores prefieren alejarse de ellos. <strong>JavaScript</strong> domina en uso actual pero su brecha es negativa, indicando saturación.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n = 47.267 · columnas LanguageHaveWorkedWith / LanguageWantToWorkWith</p>
+  </section>
+
+  <!-- ── SECCIÓN 3 ── -->
+  <section class="chart-section" id="chart3">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 03 · Compensación</div>
+      <h2 class="section-title">¿Qué lenguaje de programación paga mejor?</h2>
+      <p class="section-sub">Diagrama de caja (box plot) con la distribución salarial anual (USD) para los 18 lenguajes más usados. La línea central es la <em>mediana</em>; la caja muestra el 50% central; las líneas extremas van del P10 al P90.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Cómo leer un box plot?</strong> La <strong>línea blanca</strong> dentro de la caja es el salario mediano: la mitad gana más, la mitad menos. La <strong>caja coloreada</strong> (IQR) representa al 50% central de los encuestados. Cuanto más ancha la caja, mayor la desigualdad salarial en ese lenguaje. Las "antenas" muestran los extremos (P10 y P90).<br><br>
+      <strong>Importante:</strong> Estos son salarios reportados en USD, convertidos por paridad de poder adquisitivo. Un mismo salario nominal tiene diferente poder de compra según el país.
+    </div>
+    <div class="chart-controls" id="chart3-controls">
+      <select id="chart3-sort" class="ctrl-select">
+        <option value="desc">Mediana: mayor → menor</option>
+        <option value="asc">Mediana: menor → mayor</option>
+        <option value="name">Nombre A–Z</option>
+      </select>
+      <span class="ctrl-label" style="margin-left:8px">Top</span>
+      <input type="range" id="chart3-slider" class="ctrl-slider"
+             min="5" max="18" value="15" step="1">
+      <span class="ctrl-label"><strong id="chart3-n-label">15</strong> lenguajes</span>
+    </div>
+    <div class="chart-wrap" id="chart3-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave:</strong> <strong>Ruby</strong> y <strong>Go</strong> lideran en medianas salariales, seguidos de cerca por <strong>Rust</strong> y <strong>Scala</strong>. La paradoja es que <strong>JavaScript</strong> y <strong>PHP</strong> — los más usados — están en el extremo inferior: cuando muchos dominan un lenguaje, el salario baja por oferta. Los lenguajes especializados y de nicho (Erlang, Scala, Go) pagan más porque hay pocos expertos disponibles.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n = 23.947 respondentes con salario reportado · columna ConvertedCompYearly</p>
+  </section>
+
+  <!-- ── SECCIÓN 4 ── -->
+  <section class="chart-section" id="chart4">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 04 · IA por Etapa de Carrera</div>
+      <h2 class="section-title">¿Quién usa más la IA: los juniors o los seniors?</h2>
+      <p class="section-sub">Barras 100% apiladas que muestran cómo se distribuye el uso de herramientas de IA dentro de cada nivel de experiencia. Cada barra suma 100% y permite comparar proporciones directamente.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Qué muestra esta gráfica?</strong> Se dividió a los desarrolladores en cuatro grupos según sus años de experiencia programando: <strong>Junior</strong> (0–4), <strong>Medio</strong> (5–9), <strong>Senior</strong> (10–19) y <strong>Experto</strong> (20+). Para cada grupo se muestra el porcentaje que usa IA con diferente frecuencia (diario, semanal, mensual, no la usa).<br><br>
+      Las barras están ordenadas de menor a mayor experiencia. Si la IA fuera "cosa de juniors", veríamos más azul (uso diario) en la parte inferior y menos arriba. Si fuera universal, todos los grupos mostrarían la misma distribución.
+    </div>
+    <div class="chart-wrap" id="chart4-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave:</strong> El uso diario de IA es <strong>sorprendentemente similar</strong> en todos los niveles (~32–36%). Sin embargo, los desarrolladores <strong>Expertos</strong> (20+ años) rechazan completamente la IA ("no la usaré") en mayor proporción que los juniors. Esto sugiere que la experiencia no bloquea la adopción de IA, pero sí genera más resistencia en quienes tienen mentalidades más consolidadas.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n = 47.267 · columnas YearsCode + AISelect</p>
+  </section>
+
+  <!-- ── SECCIÓN 5 ── -->
+  <section class="chart-section" id="chart5">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 05 · Stack Tecnológico Real</div>
+      <h2 class="section-title">¿Qué herramientas usa realmente cada rol de desarrollo?</h2>
+      <p class="section-sub">Mapa de calor que cruza <em>rol profesional</em> (filas) con <em>herramientas usadas</em> (columnas). El color más intenso indica mayor porcentaje de ese rol usando esa herramienta.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Cómo leer el mapa de calor?</strong> Cada celda muestra qué porcentaje de los desarrolladores de ese rol usa esa herramienta. Si la celda es muy oscura, pocas personas en ese rol la usan. Si es azul intenso, es una herramienta central para ese rol.<br><br>
+      Cambia entre <strong>Frameworks</strong> (React, Vue, Angular, Django, etc.) y <strong>Entornos de Desarrollo</strong> (VS Code, IntelliJ, Neovim, etc.) con los botones. Este cruce revela el <strong>stack tecnológico real</strong> de cada especialización, no el teórico.
+    </div>
+    <div class="chart-controls" id="chart5-controls">
+      <button class="ctrl-btn active" data-view="frameworks">Frameworks web</button>
+      <button class="ctrl-btn" data-view="ides">Entornos de desarrollo</button>
+    </div>
+    <div class="chart-wrap" id="chart5-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave:</strong> <strong>React</strong> domina absolutamente los roles de Front-end y Full-stack, pero casi no aparece en Data/ML ni Back-end puro. Los Ingenieros de Datos tienen un stack completamente diferente (sin frameworks web). <strong>VS Code</strong> es la única herramienta verdaderamente universal: aparece con intensidad alta en todos los roles sin excepción.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n = 47.267 · columnas DevType, WebframeHaveWorkedWith, DevEnvsHaveWorkedWith</p>
+  </section>
+
+  <!-- ── SECCIÓN 6 ── -->
+  <section class="chart-section" id="chart6">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 06 · Brecha Salarial Global</div>
+      <h2 class="section-title">Salario de desarrolladores por región: la brecha con América Latina</h2>
+      <p class="section-sub">Cada región muestra su distribución salarial. <span class="ctx-latam" style="color:var(--color-accent2)">América Latina está resaltada en naranja</span>. La diferencia con otras regiones explica por qué la migración de talento tecnológico sigue siendo masiva.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Cómo leer esta gráfica?</strong> La <strong>barra sólida</strong> llega hasta la mediana salarial de la región. La <strong>banda más oscura</strong> (IQR) va del percentil 25 al 75 — ahí está el 50% central de los salarios. La <strong>banda tenue</strong> va del P10 al P90. Los <strong>puntos</strong> encima de cada banda son los países individuales de esa región.<br><br>
+      <strong>Contexto clave:</strong> Los salarios están en USD y son convertidos por Paridad de Poder Adquisitivo (PPA). Sin embargo, los salarios en LATAM se pagan generalmente en moneda local, lo que significa que ante devaluaciones o inflación, el poder de compra real puede ser aún menor al que aparece aquí.
+    </div>
+    <div class="chart-wrap" id="chart6-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave — Brecha LATAM:</strong> Un desarrollador mediano en <strong class="ctx-latam" style="color:var(--color-accent2)">América Latina</strong> gana aproximadamente <strong>$35.600 USD/año</strong>, mientras que en <strong>América del Norte</strong> el equivalente gana <strong>$140.000 USD/año</strong> — <strong>casi 4 veces más</strong>. Incluso frente a Europa Occidental ($80.000), la brecha es del 56%. Esta desigualdad impulsa el trabajo remoto internacional desde LATAM y la fuga de talento hacia empresas globales que pagan en dólares. El IQR ancho en LATAM también señala una alta desigualdad interna: desarrolladores en startups internacionales pueden ganar muy por encima de la mediana local.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n ≈ 13.000 con salario reportado · columna ConvertedCompYearly · agrupación por región geográfica propia</p>
+  </section>
+
+  <!-- ── SECCIÓN 7 ── -->
+  <section class="chart-section" id="chart7">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 07 · ¿Dónde se usa cada entorno de desarrollo?</div>
+      <h2 class="section-title">Popularidad vs. Satisfacción: el mapa de los entornos de desarrollo</h2>
+      <p class="section-sub">Cada burbuja es un IDE o editor de código. La posición revela si es popular <em>y</em> satisfactorio a la vez. El <em>color</em> indica el rol que más lo usa; el <em>tamaño</em> indica cuántos desarrolladores lo usan.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Cómo leer este gráfico de cuadrantes?</strong><br>
+      — <strong style="color:#58a6ff">Herramienta estrella</strong> (derecha arriba): muy popular Y hace felices a sus usuarios. El ideal.<br>
+      — <strong style="color:#3fb950">Nicho satisfecho</strong> (izquierda arriba): pocos lo usan, pero quienes lo hacen están muy contentos.<br>
+      — <strong style="color:#f85149">Popular pero insatisfactorio</strong> (derecha abajo): muchos lo usan porque no les queda otra, no porque les guste.<br>
+      — <strong style="color:#d29922">Marginal</strong> (izquierda abajo): poco uso y poca satisfacción.<br><br>
+      El <strong>color de la burbuja</strong> indica el rol que más usa ese entorno (rol dominante). El <strong>anillo exterior</strong> también señala el rol dominante. Pasa el mouse sobre cualquier burbuja para ver <em>qué roles concretos</em> usan ese entorno y en qué proporción.
+    </div>
+    <div class="chart-wrap" id="chart7-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave:</strong> <strong>VS Code</strong> es la herramienta estrella indiscutible: altísima popularidad (>70% de todos los devs) y satisfacción por encima del promedio. <strong>Neovim</strong> y <strong>Helix</strong> están en el cuadrante de "nicho satisfecho": pocos los usan, pero sus usuarios son los más felices de toda la encuesta. Esto refleja autoselección — quien aprende Neovim o Helix lo hace por convicción, no por obligación. <strong>Eclipse</strong> aparece como herramienta popular pero con baja satisfacción, usada principalmente por desarrolladores de Java/enterprise que no tienen alternativa en sus entornos corporativos.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n = 47.267 · columnas DevEnvsHaveWorkedWith + JobSat + DevType</p>
+  </section>
+
+  <!-- ── SECCIÓN 8 ── -->
+  <section class="chart-section" id="chart8">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 08 · Educación y Salario</div>
+      <h2 class="section-title">¿Vale la pena estudiar más para ganar más en tecnología?</h2>
+      <p class="section-sub">Diagramas de caja verticales ordenados de menor a mayor nivel educativo. La línea punteada conecta las medianas para mostrar si existe una tendencia real.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Qué mide esta gráfica?</strong> Se tomaron todos los encuestados con salario reportado y se agruparon por su nivel educativo más alto. Para cada grupo se muestra la distribución completa del salario anual.<br><br>
+      <strong>Nota metodológica importante:</strong> Esta gráfica muestra correlación, no causalidad. Un desarrollador con doctorado puede ganar más por su nivel educativo, o simplemente porque tiende a trabajar en roles más especializados (investigación, ML avanzado, academia). Separar ambos efectos requeriría controlar por rol y años de experiencia, lo cual se hace en la gráfica 10.
+    </div>
+    <div class="chart-wrap" id="chart8-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave:</strong> La diferencia salarial mediana entre una <strong>licenciatura</strong> y una <strong>maestría</strong> es sorprendentemente pequeña. Los <strong>títulos profesionales y de doctorado</strong> sí muestran una mediana más alta, pero con una varianza enorme — algunos ganan muchísimo, otros no necesariamente más que un bachiller. El resultado más impactante: desarrolladores con solo <strong>educación secundaria</strong> tienen una mediana salarial competitiva, confirmando que en software las habilidades prácticas pesan más que los títulos formales.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n = 47.267 · columnas EdLevel + ConvertedCompYearly</p>
+  </section>
+
+  <!-- ── SECCIÓN 9 ── -->
+  <section class="chart-section" id="chart9">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 09 · Trayectoria Tecnológica</div>
+      <h2 class="section-title">Tecnologías admiradas vs. tecnologías que se quieren aprender</h2>
+      <p class="section-sub">Cada burbuja es una tecnología. La posición diagonal revela si es admirada <em>y</em> deseada (cuadrante estrella) o si está perdiendo relevancia. El color indica el <em>impulso</em> (momentum) de cada tecnología.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Cómo interpretar los cuadrantes?</strong><br>
+      — <strong style="color:#58a6ff">Establecidas y amadas</strong> (derecha arriba): mucha gente las admira Y quiere seguir usándolas. Son las tecnologías consolidadas del presente.<br>
+      — <strong style="color:#3fb950">Estrellas en ascenso</strong> (izquierda arriba): aún no muy usadas, pero hay mucho deseo de aprenderlas. Son el futuro.<br>
+      — <strong style="color:#d29922">Nicho / Estable</strong> (derecha abajo): admiradas pero nadie nuevo las quiere aprender activamente. Madurez o legado.<br>
+      — <strong style="color:#f85149">En declive</strong> (izquierda abajo): ni se admiran ni se quieren aprender.<br><br>
+      El <strong>color del gradiente</strong> muestra el "momentum": verde = más gente quiere usarla de la que ya la admira (crecimiento), rojo = lo contrario.
+    </div>
+    <div class="chart-wrap" id="chart9-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave:</strong> <strong>Rust</strong> es el caso más claro de "estrella en ascenso": alta admiración y alto deseo de aprendizaje, con fuerte momentum positivo. <strong>Python</strong> y <strong>TypeScript</strong> están en la zona de "establecidas y amadas" — dominan el presente y seguirán creciendo. <strong>PHP</strong> y ciertos lenguajes legacy aparecen en zonas de declive: los que los usan no los recomiendan y nadie nuevo quiere aprenderlos. Esto sirve para decisiones de inversión en capacitación y contratación.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n = 47.267 · columnas LanguageAdmired + LanguageWantToWorkWith</p>
+  </section>
+
+  <!-- ── SECCIÓN 10 ── -->
+  <section class="chart-section" id="chart10">
+    <div class="section-header">
+      <div class="section-meta">Gráfica 10 · Perfiles de Desarrolladores</div>
+      <h2 class="section-title">¿Cómo se agrupan realmente los desarrolladores en el mundo?</h2>
+      <p class="section-sub">Cada burbuja representa un <em>arquetipo</em> (combinación de rol + nivel de experiencia). La posición, tamaño y color revelan el perfil completo: experiencia, salario, satisfacción y adopción de IA.</p>
+    </div>
+    <div class="chart-context">
+      <strong>¿Cómo leer este gráfico?</strong><br>
+      — <strong>Eje X</strong>: años promedio programando del grupo.<br>
+      — <strong>Eje Y</strong>: salario anual mediano del grupo (USD).<br>
+      — <strong>Tamaño de la burbuja</strong>: cuántos desarrolladores conforman ese arquetipo.<br>
+      — <strong>Color</strong>: rol profesional del grupo.<br>
+      — <strong>Anillo exterior</strong>: cuanto más visible el anillo, mayor el porcentaje que usa IA diariamente.<br><br>
+      Este gráfico permite responder preguntas como: ¿Los Full-stack seniors ganan más que los Back-end seniors? ¿Los estudiantes usan más IA que los profesionales? ¿La experiencia siempre se traduce en mayor salario?
+    </div>
+    <div class="chart-wrap" id="chart10-wrap"></div>
+    <div class="chart-insight">
+      <span class="insight-icon">◆</span>
+      <strong>Hallazgo clave:</strong> Los <strong>Arquitectos expertos</strong> forman el clúster de mayor salario (arriba a la derecha), seguidos de <strong>Back-end seniors</strong> y <strong>Ingenieros de Datos</strong>. Los <strong>Estudiantes</strong> aparecen abajo a la izquierda con bajos salarios y poca experiencia, pero con tasas de adopción de IA comparables a los profesionales (el anillo es igualmente visible). Destaca que el salario no aumenta linealmente con los años: algunos roles en especialidades de nicho (Data/ML, DevOps senior) superan en salario a Full-stacks con más años de experiencia.
+    </div>
+    <p class="chart-source"><strong>Fuente:</strong> Stack Overflow Developer Survey 2025 · n = 47.267 · cruce de DevType, YearsCode, ConvertedCompYearly, JobSat, AISelect</p>
+  </section>
+
+</main>
+
+<!-- ── SCRIPTS ─────────────────────────────────────────────────── -->
+<script src="charts/chart1_ai_vs_trust.js"></script>
+<script src="charts/chart2_language_gap.js"></script>
+<script src="charts/chart3_salary_vs_tech.js"></script>
+<script src="charts/chart4_experience_ai.js"></script>
+<script src="charts/chart5_roles_heatmap.js"></script>
+<script src="charts/chart6_geo_salary.js"></script>
+<script src="charts/chart7_satisfaction.js"></script>
+<script src="charts/chart8_education_salary.js"></script>
+<script src="charts/chart9_loved_vs_wanted.js"></script>
+<script src="charts/chart10_clustering.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
